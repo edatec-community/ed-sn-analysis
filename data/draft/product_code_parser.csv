@@ -45,7 +45,7 @@ ED-IPC3020E,ED-IPC3020E-04640-P,ED-IPC3020E-{ddr}{sd}{ssd}-{poe},ddr:01/02/04/08
 ED-IPC3030,ED-IPC3030-10216,ED-IPC3030-{wifi}{ddr}{emmc},wifi:0/1; ddr:02/04/08/16; emmc:16/32/64
 ED-IPC31,ED-IPC3110-10216-4CN-S,ED-IPC31{10|20|30|40}-{wifi}{ddr}{emmc}-{lte}-{supercap},model_suffix:10/20/30/40; wifi:0/1; ddr:02/04/08/16; emmc:16/32/64; lte:blank/4CN/4CNG/4US/4EU/4AU/4EF; supercap:blank/S
 ED-IPC32,ED-IPC3210-10216-4CN-S,ED-IPC32{10|20}-{wifi}{ddr}{emmc}-{lte}-{supercap},model_suffix:10/20; wifi:0/1; ddr:02/04/08/16; emmc:16/32/64; lte:blank/4CN/4CNG/4US/4EU/4AU/4EF; supercap:blank/S
-ED-IPC3400,ED-IPC3400-1021600-A,ED-IPC3400-{wifi}{ddr}{storage}-{hailo_or_ssd},wifi:0/1; ddr:02/04/08/16; storage:0000/1600/6400/0032/0064; hailo_or_ssd:blank/A/1/2/3
+ED-IPC3400,ED-IPC3400-1021600-AT,ED-IPC3400-{wifi}{ddr}{storage}-{hailo_or_ssd}{tpm},wifi:0/1; ddr:02/04/08/16; storage:0000/1600/6400/0032/0064; hailo_or_ssd:A/1/2/3; tpm:blank/T
 ED-IPC36,ED-IPC3632-10216-4CN-S-SL,ED-IPC363{2|3|4}-{wifi}{ddr}{emmc}-{lte}-{supercap}-{codesys},model_suffix:2/3/4; wifi:0/1; ddr:02/04/08/16; emmc:16/32/64; lte:blank/4CN/4CNG/4US/4EU/4AU/4EF; supercap:blank/S; codesys:blank/SL
 ED-PAC3020,ED-PAC3020-021-P,ED-PAC3020-{ddr_ssd}-{poe},ddr_ssd:021/082
 ED-PAC3100,ED-PAC3110-0216-S,ED-PAC3100-{ddr_emmc}-{supercap},ddr_emmc:0216/0832/0864; supercap:blank/S
@@ -53,6 +53,5 @@ ED-PAC3630,ED-PAC3630-0216-S,ED-PAC3630-{ddr_emmc}-{supercap},ddr_emmc:0216/0832
 ED-PLC2010,ED-PLC2010-1208-4CN,ED-PLC2010-{wifi}{ddr}{emmc}-{lte},wifi:0/1; ddr:1/2/4/8; emmc:08/16/32; lte:blank/4CN/4CNG/4US/4EU/4AU/4EF
 ED-SBC23,ED-SBC2320-1208-4CN-PH,ED-SBC23{10|11|20|21}-{wifi}{ddr}{emmc}-{lte}-{poe}{heatsink},model:10/11/20/21; wifi:0/1; ddr:1/2/4/8; emmc:08/16/32; lte:blank/4CN/4CNG/4US/4EU/4AU/4EF; poe:blank/P; heatsink:blank/H
 ED-SBC33,ED-SBC3320-10216-4CN-PH,ED-SBC33{10|11|20|21}-{wifi}{ddr}{emmc}-{lte}-{poe}{heatsink},model:10/11/20/21; wifi:0/1; ddr:02/04/08/16; emmc:16/32/64; lte:blank/4CN/4CNG/4US/4EU/4AU/4EF; poe:blank/P; heatsink:blank/H
-ED-TPM,ED-TPM,ED-TPM,suffix:blank/P
 ED-XGW,ED-XGW-1000800-4CN-AT,ED-XGW-{wifi}{ddr}{storage}-{lte}-{serial}{tpm},storage:0800/0032; lte:blank/4CN/4US/4EU; serial:A/B; tpm:blank/T
 ED-IPC2642,ED-IPC2642-12084CNG-SM,ED-IPC2642-12084CNG-SM,
