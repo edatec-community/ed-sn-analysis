@@ -37,7 +37,7 @@ ED-IPC21,ED-IPC2110-1208-4CN-S,ED-IPC21{10|20|30|40}-{wifi}{ddr}{emmc}-{lte}-{su
 ED-IPC22,ED-IPC2210-120800-4CN-S,ED-IPC22{10|20}-{wifi}{ddr}{emmc}{sd}-{lte}-{supercap},model_suffix:10/20; wifi:0/1; ddr:1/2/4/8; emmc:00/08/16/32; sd:00/32/64; lte:blank/4CN/4CNG/4US/4EU/4AU/4EF; supercap:blank/S
 ED-IPC24,ED-IPC2410-1208,ED-IPC24{10|20|30}-{wifi}{ddr}{emmc},model_suffix:10/20/30; wifi:0/1; ddr:1/2/4/8; emmc:08/16/32
 ED-IPC2500,ED-IPC2500-02085GL-S,ED-IPC2500-{wifi}{ddr}{emmc}{5g}-{supercap},wifi:0/1; ddr:1/2/4/8; emmc:08/16/32; 5g:blank/5GL; supercap:blank/S
-ED-IPC26,ED-IPC2612-1208-4CN-S,ED-IPC26{1|2|3}{2|3|4}-{wifi}{ddr}{emmc}-{lte}-{supercap},model:1/2/3; model_suffix:2/3/4; wifi:0/1; ddr:1/2/4/8; emmc:08/16/32; lte:4CN/4CNG/4US/4EU/4AU/4EF; supercap:blank/S; codesys:blank/SL
+ED-IPC26,ED-IPC2612-1208-4CN-S,ED-IPC26{1|2|3}{2|3|4}-{wifi}{ddr}{emmc}-{lte}-{supercap},model:1/2/3; model_suffix:2/3/4; wifi:0/1; ddr:1/2/4/8; emmc:08/16/32; lte:blank/4CN/4CNG/4US/4EU/4AU/4EF; supercap:blank/S; codesys:blank/SL
 ED-IPC2700,ED-IPC2700-120800-4CN,ED-IPC2700-{wifi}{ddr}{storage}-{lte},wifi:0/1; ddr:1/2/4/8; storage:0800/1600/3200/0032/0064; lte:blank/4CN/4CNG/4US/4EU/4AU/4EF
 ED-IPC2730,ED-IPC2730-143200-4CN,ED-IPC2730-{wifi}{ddr}{storage}-{lte},wifi:0/1; ddr:1/2/4/8; storage:0800/1600/3200/0032/0064; lte:blank/4CN/4CNG/4US/4EU/4AU/4EF
 ED-IPC3020,ED-IPC3020-04321-P,ED-IPC3020-{ddr}{sd}{ssd}-{poe},ddr:02/04/08/16; sd:00/32/64; ssd:0/1/2; poe:blank/P
@@ -45,9 +45,9 @@ ED-IPC3020E,ED-IPC3020E-04640-P,ED-IPC3020E-{ddr}{sd}{ssd}-{poe},ddr:01/02/04/08
 ED-IPC3030,ED-IPC3030-10216,ED-IPC3030-{wifi}{ddr}{emmc},wifi:0/1; ddr:02/04/08/16; emmc:16/32/64
 ED-IPC31,ED-IPC3110-10216-4CN-S,ED-IPC31{10|20|30|40}-{wifi}{ddr}{emmc}-{lte}-{supercap},model_suffix:10/20/30/40; wifi:0/1; ddr:02/04/08/16; emmc:16/32/64; lte:blank/4CN/4CNG/4US/4EU/4AU/4EF; supercap:blank/S
 ED-IPC32,ED-IPC3210-10216-4CN-S,ED-IPC32{10|20}-{wifi}{ddr}{emmc}-{lte}-{supercap},model_suffix:10/20; wifi:0/1; ddr:02/04/08/16; emmc:16/32/64; lte:blank/4CN/4CNG/4US/4EU/4AU/4EF; supercap:blank/S
-ED-IPC3400,ED-IPC3400-1021600-AT,ED-IPC3400-{wifi}{ddr}{storage}-{hailo_or_ssd}{tpm},wifi:0/1; ddr:02/04/08/16; storage:0000/1600/6400/0032/0064; hailo_or_ssd:A/1/2/3; tpm:blank/T
+ED-IPC3400,ED-IPC3400-1021600-AT,ED-IPC3400-{wifi}{ddr}{storage}-{hailo_or_ssd}{tpm},wifi:0/1; ddr:02/04/08/16; storage:0000/1600/6400/0032/0064; hailo_or_ssd:blank/A/1/2/3; tpm:blank/T
 ED-IPC36,ED-IPC3632-10216-4CN-S-SL,ED-IPC363{2|3|4}-{wifi}{ddr}{emmc}-{lte}-{supercap}-{codesys},model_suffix:2/3/4; wifi:0/1; ddr:02/04/08/16; emmc:16/32/64; lte:blank/4CN/4CNG/4US/4EU/4AU/4EF; supercap:blank/S; codesys:blank/SL
-ED-PAC3020,ED-PAC3020-021-P,ED-PAC3020-{ddr_ssd}-{poe},ddr_ssd:021/082
+ED-PAC3020,ED-PAC3020-021-P,ED-PAC3020-{ddr_ssd}-{poe},ddr_ssd:021/082; poe:blank/P
 ED-PAC3100,ED-PAC3110-0216-S,ED-PAC3100-{ddr_emmc}-{supercap},ddr_emmc:0216/0832/0864; supercap:blank/S
 ED-PAC3630,ED-PAC3630-0216-S,ED-PAC3630-{ddr_emmc}-{supercap},ddr_emmc:0216/0832/0864; supercap:blank/S
 ED-PLC2010,ED-PLC2010-1208-4CN,ED-PLC2010-{wifi}{ddr}{emmc}-{lte},wifi:0/1; ddr:1/2/4/8; emmc:08/16/32; lte:blank/4CN/4CNG/4US/4EU/4AU/4EF

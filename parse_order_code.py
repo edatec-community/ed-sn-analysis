@@ -22,6 +22,7 @@ class Token:
     blank_allowed: bool = False
     children: tuple["Token", ...] = ()
     regex_value: str | None = None
+    allow_parentheses: bool = False
 
 
 def parse_config_map(text: str) -> dict[str, tuple[str, ...]]:
@@ -40,14 +41,15 @@ def parse_config_map(text: str) -> dict[str, tuple[str, ...]]:
 def tokenize(pattern: str) -> list[Token]:
     tokens: list[Token] = []
     pos = 0
-    for match in re.finditer(r"\{([^{}]+)\}", pattern):
+    for match in re.finditer(r"\(\{(region)\}\)|\{([^{}]+)\}", pattern):
         if match.start() > pos:
             tokens.append(Token("literal", pattern[pos:match.start()]))
-        value = match.group(1)
+        value = match.group(1) or match.group(2)
         if "|" in value:
             tokens.append(Token("choice", options=tuple(x.strip() for x in value.split("|") if x.strip())))
         else:
-            tokens.append(Token("field", value=value.strip()))
+            tokens.append(Token("field", value=value.strip(),
+                                allow_parentheses=match.group(1) is not None))
         pos = match.end()
     if pos < len(pattern):
         tokens.append(Token("literal", pattern[pos:]))
@@ -137,7 +139,7 @@ def bind_tokens(tokens: list[Token], config: dict[str, tuple[str, ...]]) -> list
                 bound.append(Token("optional", children=(Token("literal", "-"), field)))
                 used.add(key)
 
-    # A blank choice after a hyphen means the whole hyphen-plus-field segment may be absent.
+    # A hyphen separates a segment. Adjacent blank fields share that separator.
     normalized: list[Token] = []
     i = 0
     while i < len(bound):
@@ -148,9 +150,24 @@ def bind_tokens(tokens: list[Token], config: dict[str, tuple[str, ...]]) -> list
             prefix = previous.value[:-1]
             if prefix:
                 normalized.append(replace(previous, value=prefix))
-            nonblank = tuple(v for v in token.options if v.casefold() != "blank")
-            field = replace(token, options=nonblank, blank_allowed=False)
-            normalized.append(Token("optional", children=(Token("literal", "-"), field)))
+            end = i + 1
+            while end < len(bound) and bound[end].kind == "field" and bound[end].blank_allowed:
+                end += 1
+            if end < len(bound) and not (
+                bound[end].kind == "literal" and bound[end].value.startswith("-")
+            ):
+                end = i + 1
+            fields = bound[i:end]
+            if len(fields) == 1:
+                fields = [replace(token, blank_allowed=False)]
+                separator = Token("literal", "-")
+            else:
+                values = (re.escape(value) for field in fields for value in field.options
+                          if value.casefold() != "blank")
+                separator = Token("adaptive_literal", "-", regex_value="-(?=" + "|".join(values) + ")")
+            normalized.append(Token("optional", children=(separator, *fields)))
+            i = end
+            continue
         else:
             normalized.append(token)
         i += 1
@@ -206,6 +223,8 @@ def infer_widths(tokens: Iterable[Token], example: str) -> dict[str, int]:
             return
         if token.options:
             values = list(token.options)
+            if token.allow_parentheses:
+                values.extend(f"({value})" for value in token.options)
             if token.blank_allowed:
                 values.append("")
             for value in sorted(values, key=len, reverse=True):
@@ -266,7 +285,11 @@ def compile_rule(tokens: list[Token], widths: dict[str, int]) -> tuple[re.Patter
                     group = f"cfg{group_number}"
                     group_number += 1
                     captures[group] = token.config_key
-                    parts.append(f"(?P<{group}>{expression})")
+                    if token.allow_parentheses:
+                        parts.append(f"(?P<{group}_paren>\\()?(?P<{group}>{expression})"
+                                     f"(?({group}_paren)\\))")
+                    else:
+                        parts.append(f"(?P<{group}>{expression})")
                 else:
                     width = widths.get(token.value, preferred_width(token.value))
                     parts.append(r"[A-Z0-9().]{" + str(width) + "}")
